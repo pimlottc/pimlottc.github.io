@@ -1,0 +1,29 @@
+<div id="divvy-status">
+    <h3>Station Status: Loading...</h3>
+</div>
+
+<script>
+    const STATION_ID = 'a3af460f-a135-11e9-9cda-0a87ae2ba916'; // Replace with your exact Divvy ID
+    const API_URL = 'https://divvybikes.com';
+
+    fetch(API_URL)
+        .then(response => response.json())
+        .then(data => {
+            const stations = data.data.stations;
+            const targetStation = stations.find(s => s.station_id === STATION_ID);
+            
+            if (targetStation) {
+                const availableBikes = targetStation.num_bikes_available;
+                const availableDocks = targetStation.num_docks_available;
+                
+                document.getElementById('divvy-status').innerHTML = `
+                    <h3>Station: ${STATION_ID}</h3>
+                    <p>Bikes Available: ${availableBikes}</p>
+                    <p>Docks Available: ${availableDocks}</p>
+                `;
+            } else {
+                document.getElementById('divvy-status').innerHTML = '<p>Station not found.</p>';
+            }
+        })
+        .catch(error => console.error('Error fetching Divvy data:', error));
+</script>
